@@ -1,7 +1,0 @@
-      - name: Extract project
-        run: |
-          mkdir -p project
-          unzip -q Game_World_Flutter_Starter-1.zip -d project
-          cd project/game_world
-          flutter pub get
-          flutter build apk --release
