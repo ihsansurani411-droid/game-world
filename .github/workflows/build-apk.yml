@@ -1,35 +1,7 @@
-
-name: Build Game World APK
-
-"on":
-  workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/build-apk.yml'
-      - 'Game_World_Flutter_Starter-1.zip'
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-
       - name: Extract project
         run: |
-          mkdir project
+          mkdir -p project
           unzip -q Game_World_Flutter_Starter-1.zip -d project
           cd project/game_world
           flutter pub get
           flutter build apk --release
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Game-World-APK
-          path: project/game_world/build/app/outputs/flutter-apk/app-release.apk
